@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fas fa-laugh"></i> <%= title %></h1>
+            <p class="subtitle">¡Obtén los mejores chistes al instante!</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Error Message -->
+            <% if (error) { %>
+                <div class="alert alert-error">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <%= error %>
+                </div>
+            <% } %>
+
+            <!-- Joke Display Section -->
+            <% if (joke) { %>
+                <div class="joke-container">
+                    <div class="joke-header">
+                        <h2><i class="fas fa-comment-dots"></i> Tu Chiste</h2>
+                        <span class="joke-category"><%= joke.category %></span>
+                    </div>
+                    
+                    <div class="joke-content">
+                        <% if (joke.type === 'single') { %>
+                            <!-- Chiste de una sola línea -->
+                            <p class="joke-text single-joke">
+                                <i class="fas fa-quote-left"></i>
+                                <%= joke.joke %>
+                                <i class="fas fa-quote-right"></i>
+                            </p>
+                        <% } else { %>
+                            <!-- Chiste de configuración y remate -->
+                            <div class="two-part-joke">
+                                <p class="joke-setup">
+                                    <i class="fas fa-question-circle"></i>
+                                    <%= joke.setup %>
+                                </p>
+                                <p class="joke-delivery">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <%= joke.delivery %>
+                                </p>
+                            </div>
+                        <% } %>
+                    </div>
+
+                    <div class="joke-info">
+                        <small>
+                            <i class="fas fa-info-circle"></i>
+                            ID: <%= joke.id %> | 
+                            Categoría: <%= joke.category %> | 
+                            Idioma: <%= joke.lang.toUpperCase() %>
+                        </small>
+                    </div>
+                </div>
+            <% } %>
+
+            <!-- Controls Section -->
+            <div class="controls-section">
+                <h3><i class="fas fa-cog"></i> Elige tu chiste</h3>
+                
+                <!-- Form for selecting joke category -->
+                <form action="/joke" method="POST" class="joke-form">
+                    <div class="form-group">
+                        <label for="category">
+                            <i class="fas fa-list"></i> Selecciona una categoría:
+                        </label>
+                        <select name="category" id="category" class="form-select">
+                            <option value="random">🎲 Aleatorio (español + inglés)</option>
+                            <option value="Programming">💻 Programación (en español)</option>
+                            <option value="Any">🌟 Todas las categorías (múltiples idiomas)</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-magic"></i> ¡Dame un chiste!
+                    </button>
+                </form>
+
+                <!-- Quick action buttons -->
+                <div class="quick-actions">
+                    <h4>Acciones rápidas:</h4>
+                    <div class="button-group">
+                        <a href="/joke/random" class="btn btn-secondary">
+                            <i class="fas fa-random"></i> Chiste aleatorio
+                        </a>
+                        <a href="/joke/category/Programming" class="btn btn-secondary">
+                            <i class="fas fa-code"></i> Chiste de programación (ES)
+                        </a>
+                        <a href="/joke/category/Any" class="btn btn-secondary">
+                            <i class="fas fa-globe"></i> Cualquier categoría
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>
+                <i class="fas fa-heart"></i> 
+                Desarrollado con Express.js y JokeAPI | 
+                <a href="https://v2.jokeapi.dev/" target="_blank">
+                    <i class="fas fa-external-link-alt"></i> API Documentation
+                </a>
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Simple JavaScript para mejorar la experiencia del usuario
+        document.addEventListener('DOMContentLoaded', function() {
+            // Agregar efecto de carga al formulario
+            const form = document.querySelector('.joke-form');
+            if (form) {
+                form.addEventListener('submit', function() {
+                    const submitBtn = form.querySelector('button[type="submit"]');
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Obteniendo chiste...';
+                    submitBtn.disabled = true;
+                });
+            }
+
+            // Agregar efecto de carga a los botones de acción rápida
+            const quickActionBtns = document.querySelectorAll('.quick-actions .btn');
+            quickActionBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Cargando...';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
